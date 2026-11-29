@@ -10,15 +10,16 @@ font-style-bold-italic = "ExtraBold Italic"
 font-size = 22
 font-thicken = true
 
-#theme = light:Aardvark Blue, dark:Andromeda
-#theme = light:Aardvark Blue, dark:Batman
+# theme = light:Aardvark Blue, dark:TokyoNight
+# theme = dark:Dark Modern, light: GitHub Light Default
+# theme = dark: monoglow-z, light: GitHub Light Default
+theme = dark: ashen, light: GitHub Light Default
 
-theme = light:Aardvark Blue, dark:TokyoNight
 # cursor-color = #98F5F9
 foreground = #858585
 
 background-opacity = 0.9
-#background-opacity-cells = true
+# background-opacity-cells = true
 background-blur = 20
 
 macos-titlebar-style = transparent

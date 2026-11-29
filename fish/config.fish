@@ -27,6 +27,8 @@ if status is-interactive
 
   alias agyr 'agy-router ask -i'
 
+  alias matlab '/Applications/MATLAB_R2023b.app/bin/matlab'
+
   abbr -a cl clear
 
   alias ls 'eza --color=always --all --grid --long --git --no-filesize --icons=always --no-time --no-user --no-permissions --group-directories-first --ignore-glob ".DS_Store|__pycache__|*.egg-info|*cache"'

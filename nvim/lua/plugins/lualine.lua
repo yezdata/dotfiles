@@ -8,7 +8,7 @@ return {
     config = function()
         require("lualine").setup({
             options = {
-                theme = 'tokyonight-night',
+                theme = 'auto',
                 -- section_separators = { left = "", right = "" },
                 section_separators = "",
                 component_separators = "|",
@@ -25,6 +25,7 @@ return {
                 lualine_c = {
                     {
                         "pretty_path",
+                        highlights = { modified = "ModifiedFile" },
                     },
                 },
                 lualine_x = {
@@ -38,6 +39,7 @@ return {
                     {
                         "pretty_path",
                         icon_show_inactive = true,
+                        highlights = { modified = "ModifiedFile" },
                     },
                 },
             },
