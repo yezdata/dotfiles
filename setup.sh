@@ -50,25 +50,30 @@ if [ -d "$DOTFILES_DIR/nvim" ]; then
 fi
 
 
-# 3. Antigravity AGENTS.md
-AGY_DIR="$HOME/.gemini"
-echo "Synchronizing AGENTS.md"
-
-mkdir -p "$AGY_DIR"
-
-src_agents="$DOTFILES_DIR/antigravity/AGENTS.md"
-dst_agents="$AGY_DIR/AGENTS.md"
+# 3. Shared agent instructions (Gemini, Claude)
+src_agents="$DOTFILES_DIR/agents/AGENTS.md"
 
 if [ -f "$src_agents" ]; then
-    if [ -e "$dst_agents" ] || [ -L "$dst_agents" ]; then
-        rm -f "$dst_agents"
-    fi
+    echo "Synchronizing agent instructions"
 
-    ln -s "$src_agents" "$dst_agents"
-    echo "  [OK] .gemini/AGENTS.md"
+    for target in "$HOME/.gemini:AGENTS.md" "$HOME/.claude:CLAUDE.md"; do
+        dst_dir="${target%%:*}"
+        dst_name="${target##*:}"
+
+        if [ ! -d "$dst_dir" ]; then
+            continue
+        fi
+
+        dst_agents="$dst_dir/$dst_name"
+
+        if [ -e "$dst_agents" ] || [ -L "$dst_agents" ]; then
+            rm -f "$dst_agents"
+        fi
+
+        ln -s "$src_agents" "$dst_agents"
+        echo "  [OK] ${dst_dir#$HOME/}/$dst_name"
+    done
 fi
-
-
 
 
 # 4: Rclone & Backup Scripts
@@ -124,4 +129,28 @@ if [ -d "$RCLONE_DIR" ]; then
         fi
     fi
 
+fi
+
+
+# 5: Sioyek
+if [ "$(uname -s)" = "Darwin" ]; then
+    SIOYEK_DST="$HOME/Library/Application Support/sioyek"
+else
+    SIOYEK_DST="$HOME/.local/share/sioyek"
+fi
+
+if [ -d "$DOTFILES_DIR/sioyek" ]; then
+    echo "Synchronizing sioyek/"
+    mkdir -p "$SIOYEK_DST"
+
+    for src_file in "$DOTFILES_DIR"/sioyek/*.config; do
+        dst_file="$SIOYEK_DST/$(basename "$src_file")"
+
+        if [ -e "$dst_file" ] || [ -L "$dst_file" ]; then
+            rm -f "$dst_file"
+        fi
+
+        ln -s "$src_file" "$dst_file"
+        echo "  [OK] sioyek/$(basename "$src_file")"
+    done
 fi
