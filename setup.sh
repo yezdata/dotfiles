@@ -10,7 +10,7 @@ mkdir -p "$TARGET_CONFIG_DIR" "$TARGET_BIN_DIR"
 
 
 # 1: File link
-for app in aerospace fish ghostty git tmux zed; do
+for app in aerospace fish ghostty git tmux typewhisper zed; do
     if [ "$app" = "aerospace" ] && [ "$(uname -s)" != "Darwin" ]; then
         continue
     fi
