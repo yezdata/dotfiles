@@ -1,27 +1,29 @@
 # Dotfiles
 
-My personal configurations for macOS and Linux. Managed via a custom, lightweight installation script that acts as a safe, granular replacement for GNU Stow.
+Personal configurations for macOS and Linux, managed via a lightweight symlink script (`setup.sh`) and a `Brewfile`.
 
-## Architecture & How It Works
+## Layout
 
-The `setup.sh` script utilizes a hybrid approach to creating symlinks:
+`setup.sh` uses a hybrid symlinking approach:
 
-1. **Granular Symlinking (`fish`, `ghostty`, `git`, `tmux`, `typewhisper`)**: The script iterates through the repository file by file. It creates symlinks *only* for the files that actually exist in this repository. Other local files (e.g., auto-generated fish completions, history, or local caches) inside system's `~/.config` remain completely untouched.
-2. **Bulk Symlinking (`nvim`)**: The entire Neovim directory is symlinked as a single unit, making it easier to manage the complex, nested Lua structure.
+1. **Granular `~/.config` symlinks** (`aerospace`, `fish`, `ghostty`, `git`, `tmux`, `typewhisper`, `zed`): Symlinks only tracked files (ignoring `.DS_Store`), leaving local caches, history, and completions untouched.
+2. **Directory symlink** (`nvim/`): Symlinks the entire Neovim config directory to `~/.config/nvim`.
+3. **Custom targets**:
+   - `agents/AGENTS.md` → `~/.gemini/AGENTS.md`, `~/.claude/CLAUDE.md`
+   - `lazygit/`, `sioyek/` → platform-specific config directories (`~/Library/Application Support/` on macOS)
+   - `rclone_sync/` → `~/.rcloneignore`, `~/bin/gdrive-backup.sh`, macOS LaunchAgent
+   - `theme/theme.py` → `~/bin/theme` (unified Ghostty, Tmux, Neovim, and VSCode theme switcher; `prefix + T` in tmux)
 
 ## Usage
-1. Clone the repository
+
 ```sh
 git clone https://github.com/yezdata/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-```
-
-2. Grant execution permissions to the script
-```sh
-chmod +x setup.sh
-```
-
-3. Run the installation
-```sh
 ./setup.sh
+```
+
+Optionally install Homebrew packages on macOS:
+
+```sh
+brew bundle --file=Brewfile
 ```

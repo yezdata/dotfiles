@@ -11,9 +11,9 @@ font-size = 22
 font-thicken = true
 
 # theme = light:Aardvark Blue, dark:TokyoNight
-# theme = dark:Dark Modern, light: GitHub Light Default
+theme = dark:Dark Modern, light: GitHub Light Default
 # theme = dark: monoglow-z, light: GitHub Light Default
-theme = dark: ashen, light: GitHub Light Default
+# theme = dark: ashen, light: GitHub Light Default
 
 # cursor-color = #98F5F9
 foreground = #858585
@@ -31,7 +31,7 @@ quit-after-last-window-closed = true
 
 #keybind = cmd+f=write_selection_file:open # ulozi scrollback historii do souboru a pak otevre v TextEdit
 #keybind = cmd+f=text:pbpaste | nvim -c 'set buftype=nofile' - \x0d # zkopiruje selection a vlozi do nvimu s flagy neukladat
-keybind = cmd+f=text:pbpaste | less -R +G\x0d
+keybind = cmd+f=text:pbpaste | bat --paging=always --pager='less -R +G' --style=numbers\x0d
 
 keybind = cmd+ctrl+space=toggle_command_palette
 keybind = cmd+ctrl+h=goto_split:left
@@ -44,3 +44,5 @@ macos-option-as-alt = left
 
 window-height=30
 window-width=110
+
+config-file = ?~/.local/state/theme/ghostty.conf

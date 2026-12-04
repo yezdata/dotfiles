@@ -27,6 +27,9 @@ vim.opt.signcolumn = "yes"
 vim.opt.scrolloff = 10
 
 vim.opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
 vim.opt.showmode = false -- Lualine handles this
 vim.opt.showcmd = true
 vim.opt.relativenumber = true

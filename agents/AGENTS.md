@@ -1,4 +1,5 @@
 # Global Coding & Tooling Rules
+- **Keep the already present user's docstrings, comments or TODOs even if they are in violation with the rules below**
 
 ## Code Documentation, Comments & Naming
 - **Language:** Write all identifiers (variables, functions, classes, modules), code comments, docstrings, type annotations, log/print messages, exception strings, and commit messages strictly in English. Never use Czech anywhere in the codebase, even if the prompt is in Czech.

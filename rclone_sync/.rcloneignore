@@ -21,7 +21,6 @@ __pycache__/
 *.py[cod]
 *$py.class
 build/
-dist/
 wheels/
 *.egg-info/
 .venv/

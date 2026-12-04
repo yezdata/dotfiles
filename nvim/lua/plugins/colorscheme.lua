@@ -1,5 +1,5 @@
 -- Global background transparency; edit here and restart.
-local transparent = true
+local transparent = false
 
 local default = "vscode"
 local state_file = vim.fn.stdpath("state") .. "/colorscheme"
@@ -103,10 +103,28 @@ local function apply(name, persist)
         vim.cmd.colorscheme(theme[1])
     end
     style_groups()
+    if package.loaded["lualine"] then
+        local lualine = require("lualine")
+        lualine.setup(lualine.get_config())
+    end
     if persist then
         pcall(vim.fn.writefile, { theme[1] }, state_file)
     end
 end
+
+vim.api.nvim_create_autocmd("Signal", {
+    pattern = "SIGUSR1",
+    group = vim.api.nvim_create_augroup("ColorschemeReload", { clear = true }),
+    callback = function()
+        vim.schedule(function()
+            local saved = read_saved()
+            if saved then
+                apply(saved, false)
+                vim.cmd.redraw()
+            end
+        end)
+    end,
+})
 
 local function pick()
     vim.ui.select(

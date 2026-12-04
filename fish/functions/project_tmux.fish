@@ -22,10 +22,22 @@ function project_tmux --description "Switch tmux sessions or open zoxide/project
         set init_cmd "$cmd_tmux"
     end
 
-    set -l fzf_height "40%"
+    set -l fzf_height "50%"
     if test -n "$TMUX"
         set fzf_height "100%"
     end
+
+    set -l preview_cmd 'if [ {1} = "tmux" ]; then
+        tmux list-windows -t "="{2} -F "#{?window_active,●, } #I: #W  [#{pane_current_command}]  #{pane_current_path}" 2>/dev/null
+    else
+        if git -C {2} rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+            branch=$(git -C {2} branch --show-current 2>/dev/null || git -C {2} rev-parse --short HEAD 2>/dev/null)
+            printf "\033[1;34m %s\033[0m\n" "$branch"
+            git -C {2} status -sb 2>/dev/null | sed -n "2,8p"
+            echo ""
+        fi
+        eza --tree --level=2 --icons=always --color=always --group-directories-first --ignore-glob ".DS_Store|__pycache__|.git|*.egg-info|.venv|node_modules|*cache" {2} 2>/dev/null
+    fi'
 
     set -l bind_tmux "ctrl-t:change-prompt(tmux> )+change-header[$hdr_tmux]+reload($cmd_tmux)"
     set -l bind_zoxide "ctrl-z:change-prompt(zoxide> )+change-header[$hdr_zoxide]+reload($cmd_zoxide)"
@@ -42,6 +54,8 @@ function project_tmux --description "Switch tmux sessions or open zoxide/project
         --reverse \
         --prompt="$init_prompt" \
         --header="$init_header" \
+        --preview="$preview_cmd" \
+        --preview-window="right:50%:wrap" \
         --bind="$bind_tmux" \
         --bind="$bind_zoxide" \
         --bind="$bind_projects" \
@@ -61,14 +75,27 @@ function project_tmux --description "Switch tmux sessions or open zoxide/project
     if test "$kind" = "tmux"
         set session_name "$value"
     else
-        set -l target_dir "$value"
-        set session_name (basename "$target_dir" | string replace -a '.' '_' | string replace -a ':' '_')
+        set -l target_dir (string replace -r '/+$' '' -- "$value")
+        set -l existing_session (tmux list-sessions -F '#{session_name}	#{@project_path}' 2>/dev/null | awk -F'\t' -v dir="$target_dir" '$2 == dir {print $1; exit}')
+
+        if test -n "$existing_session"
+            set session_name "$existing_session"
+        else
+            set -l base_name (basename "$target_dir" | string replace -a '.' '_' | string replace -a ':' '_')
+            set session_name "$base_name"
+
+            if tmux has-session -t "=$session_name" 2>/dev/null
+                set -l parent_name (basename (dirname "$target_dir") | string replace -a '.' '_' | string replace -a ':' '_')
+                set session_name "$parent_name/$base_name"
+            end
+        end
 
         if not tmux has-session -t "=$session_name" 2>/dev/null
             set -l venv_cmd "test -f .venv/bin/activate.fish && source .venv/bin/activate.fish"
 
             tmux new-session -d -s "$session_name" -n "nvim" -c "$target_dir" "fish -i -c '$venv_cmd; nvim; exec fish'"
             tmux set-option -t "=$session_name" @is_project 1
+            tmux set-option -t "=$session_name" @project_path "$target_dir"
 
             tmux new-window -t "=$session_name:2" -n "shell" -c "$target_dir" "fish -i -c '$venv_cmd; exec fish'"
 

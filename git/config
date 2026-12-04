@@ -1,0 +1,14 @@
+[core]
+	excludesfile = ~/.config/git/global_gitignore
+	pager = delta
+[user]
+	name = Václav Jež
+	email = jez.vasek@gmail.com
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+	side-by-side = 120
+[merge]
+	conflictStyle = zdiff3

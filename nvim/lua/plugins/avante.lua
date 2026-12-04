@@ -69,12 +69,6 @@ return {
         "nvim-tree/nvim-web-devicons",
         "ibhagwan/fzf-lua",
         "zbirenbaum/copilot.lua",
-        {
-            "MeanderingProgrammer/render-markdown.nvim",
-            opts = {
-                file_types = { "markdown", "Avante" },
-            },
-            ft = { "markdown", "Avante" },
-        },
+        "MeanderingProgrammer/render-markdown.nvim",
     },
 }

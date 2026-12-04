@@ -1,4 +1,7 @@
 set -gx EDITOR nvim
+set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
+set -gx MANROFFOPT "-c"
+fish_add_path $HOME/bin $HOME/.local/bin
 
 
 if status is-interactive
@@ -23,7 +26,7 @@ if status is-interactive
   alias vim 'nvim'
   alias avante 'nvim -c "lua vim.defer_fn(function()require(\"avante.api\").zen_mode()end, 100)"'
 
-  alias gdrive-push '/Users/jezva/bin/gdrive-backup.sh --force'
+  alias gdrive-push '$HOME/bin/gdrive-backup.sh --force'
 
   alias agyr 'agy-router ask -i'
 

@@ -18,7 +18,7 @@ for app in aerospace fish ghostty git tmux typewhisper zed; do
     if [ -d "$DOTFILES_DIR/$app" ]; then
         echo "Synchronizing $app"
         
-        find "$DOTFILES_DIR/$app" -type f | while read -r src_file; do
+        find "$DOTFILES_DIR/$app" -type f ! -name ".DS_Store" | while read -r src_file; do
             
             rel_path="${src_file#$DOTFILES_DIR/}"
             dst_file="$TARGET_CONFIG_DIR/$rel_path"
@@ -153,4 +153,42 @@ if [ -d "$DOTFILES_DIR/sioyek" ]; then
         ln -s "$src_file" "$dst_file"
         echo "  [OK] sioyek/$(basename "$src_file")"
     done
+fi
+
+
+# 6: Lazygit
+if [ "$(uname -s)" = "Darwin" ]; then
+    LAZYGIT_DST="$HOME/Library/Application Support/lazygit"
+else
+    LAZYGIT_DST="$TARGET_CONFIG_DIR/lazygit"
+fi
+
+if [ -f "$DOTFILES_DIR/lazygit/config.yml" ]; then
+    echo "Synchronizing lazygit/"
+    mkdir -p "$LAZYGIT_DST"
+    dst_file="$LAZYGIT_DST/config.yml"
+
+    if [ -e "$dst_file" ] || [ -L "$dst_file" ]; then
+        rm -f "$dst_file"
+    fi
+
+    ln -s "$DOTFILES_DIR/lazygit/config.yml" "$dst_file"
+    echo "  [OK] lazygit/config.yml"
+fi
+
+
+# 7: Theme Switcher
+src_theme="$DOTFILES_DIR/theme/theme.py"
+dst_theme="$TARGET_BIN_DIR/theme"
+
+if [ -f "$src_theme" ]; then
+    echo "Synchronizing theme/"
+    chmod +x "$src_theme"
+
+    if [ -e "$dst_theme" ] || [ -L "$dst_theme" ]; then
+        rm -f "$dst_theme"
+    fi
+
+    ln -s "$src_theme" "$dst_theme"
+    echo "  [OK] bin/theme"
 fi

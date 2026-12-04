@@ -89,6 +89,11 @@ else
     TRANSFERS=4
 fi
 
+if ! nc -zw3 www.googleapis.com 443 >/dev/null 2>&1; then
+    log "No internet connection. Skipping."
+    exit 0
+fi
+
 EXCLUDE_ARGS=()
 if [[ -f "$IGNORE_FILE" ]]; then
     EXCLUDE_ARGS+=("--exclude-from" "$IGNORE_FILE")

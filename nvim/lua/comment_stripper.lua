@@ -86,15 +86,28 @@ function M.strip_comments(opts)
     end)
 
     for _, edit in ipairs(edits) do
-        local line = vim.api.nvim_buf_get_lines(bufnr, edit.s_row, edit.s_row + 1, false)[1] or ""
+        local end_row = edit.e_row
+        local end_col = edit.e_col
+        if end_col == 0 and end_row > edit.s_row then
+            end_row = end_row - 1
+            end_col = #(vim.api.nvim_buf_get_lines(bufnr, end_row, end_row + 1, false)[1] or "")
+        end
 
-        local before_comment = line:sub(1, edit.s_col)
+        local first_line = vim.api.nvim_buf_get_lines(bufnr, edit.s_row, edit.s_row + 1, false)[1] or ""
+        local last_line = edit.s_row == end_row and first_line
+            or (vim.api.nvim_buf_get_lines(bufnr, end_row, end_row + 1, false)[1] or "")
 
-        if before_comment:match("^%s*$") then
-            vim.api.nvim_buf_set_lines(bufnr, edit.s_row, edit.s_row + 1, false, {})
+        local before = first_line:sub(1, edit.s_col)
+        local after = last_line:sub(end_col + 1)
+
+        if before:match("^%s*$") and after:match("^%s*$") then
+            vim.api.nvim_buf_set_lines(bufnr, edit.s_row, end_row + 1, false, {})
+        elseif after:match("^%s*$") then
+            vim.api.nvim_buf_set_lines(bufnr, edit.s_row, end_row + 1, false, { before:gsub("%s+$", "") })
+        elseif before:match("^%s*$") then
+            vim.api.nvim_buf_set_lines(bufnr, edit.s_row, end_row + 1, false, { before .. after:gsub("^%s+", "") })
         else
-            local new_line = before_comment:gsub("%s+$", "")
-            vim.api.nvim_buf_set_lines(bufnr, edit.s_row, edit.s_row + 1, false, { new_line })
+            vim.api.nvim_buf_set_lines(bufnr, edit.s_row, end_row + 1, false, { before .. after })
         end
     end
 end
