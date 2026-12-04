@@ -1,0 +1,5 @@
+[mgr]
+prepend_keymap = [
+    { on = "T", run = "plugin toggle-pane max-preview", desc = "Maximize or restore preview pane" },
+    { on = ["c", "y"], run = "shell --orphan 'osascript -l JavaScript ~/.config/yazi/copy-files.js %s'", desc = "Copy file(s) to macOS clipboard" },
+]
