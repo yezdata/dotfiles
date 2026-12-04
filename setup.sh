@@ -11,7 +11,7 @@ mkdir -p "$TARGET_CONFIG_DIR" "$TARGET_BIN_DIR"
 
 # 1: File link
 for app in aerospace fish ghostty git tmux typewhisper zed; do
-    if [ "$app" = "aerospace" ] && [ "$(uname -s)" != "Darwin" ]; then
+    if [ "$(uname -s)" != "Darwin" ] && { [ "$app" = "aerospace" ] || [ "$app" = "typewhisper" ]; }; then
         continue
     fi
 
@@ -32,6 +32,17 @@ for app in aerospace fish ghostty git tmux typewhisper zed; do
             ln -s "$src_file" "$dst_file"
             echo "  [OK] $rel_path"
         done
+
+        if [ "$app" = "ghostty" ]; then
+            fish_bin="$(command -v fish 2>/dev/null || true)"
+            if [ -z "$fish_bin" ] && [ -x "/opt/homebrew/bin/fish" ]; then
+                fish_bin="/opt/homebrew/bin/fish"
+            fi
+            if [ -n "$fish_bin" ]; then
+                printf 'command = %s\n' "$fish_bin" > "$TARGET_CONFIG_DIR/ghostty/local.conf"
+                echo "  [OK] ghostty/local.conf (command = $fish_bin)"
+            fi
+        fi
     fi
 done
 
@@ -76,10 +87,10 @@ if [ -f "$src_agents" ]; then
 fi
 
 
-# 4: Rclone & Backup Scripts
+# 4: Rclone & Backup Scripts (macOS only)
 RCLONE_DIR="$DOTFILES_DIR/rclone_sync"
 
-if [ -d "$RCLONE_DIR" ]; then
+if [ -d "$RCLONE_DIR" ] && [ "$(uname -s)" = "Darwin" ]; then
     echo "Synchronizing rclone_sync/"
 
     # .rcloneignore -> ~/.rcloneignore

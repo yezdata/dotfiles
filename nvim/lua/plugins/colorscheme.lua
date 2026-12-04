@@ -1,5 +1,5 @@
 -- Global background transparency; edit here and restart.
-local transparent = false
+local transparent = true
 
 local default = "vscode"
 local state_file = vim.fn.stdpath("state") .. "/colorscheme"

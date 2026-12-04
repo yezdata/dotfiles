@@ -15,7 +15,11 @@ STATE_FILE = STATE_DIR / "state.json"
 GHOSTTY_THEME_FILE = STATE_DIR / "ghostty.conf"
 TMUX_THEME_FILE = STATE_DIR / "tmux.conf"
 NVIM_STATE_FILE = Path.home() / ".local" / "state" / "nvim" / "colorscheme"
-VSCODE_SETTINGS_FILE = Path.home() / "Library" / "Application Support" / "Code" / "User" / "settings.json"
+VSCODE_SETTINGS_FILE = (
+    Path.home() / "Library" / "Application Support" / "Code" / "User" / "settings.json"
+    if sys.platform == "darwin"
+    else Path.home() / ".config" / "Code" / "User" / "settings.json"
+)
 
 DEFAULT_DARK_GHOSTTY = "Dark Modern"
 DEFAULT_LIGHT_GHOSTTY = "GitHub Light Default"
@@ -145,18 +149,23 @@ def apply_ghostty(profile: dict, state: dict) -> bool:
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     GHOSTTY_THEME_FILE.write_text(f"theme = dark:{dark_name}, light:{light_name}\n", encoding="utf-8")
 
-    if sys.platform != "darwin":
-        return False
+    if sys.platform == "darwin":
+        script = (
+            'tell application "System Events" to tell process "Ghostty" to '
+            'click menu item "Reload Configuration" of menu "Ghostty" of menu bar 1'
+        )
+        res = subprocess.run(
+            ["osascript", "-e", script],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=3,
+        )
+        return res.returncode == 0
 
-    script = (
-        'tell application "System Events" to tell process "Ghostty" to '
-        'click menu item "Reload Configuration" of menu "Ghostty" of menu bar 1'
-    )
     res = subprocess.run(
-        ["osascript", "-e", script],
+        ["pkill", "-USR2", "-x", "ghostty"],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
-        timeout=3,
     )
     return res.returncode == 0
 
@@ -279,7 +288,8 @@ def main() -> int:
     state["current"] = selected
     save_state(state)
 
-    ghostty_note = "reloaded" if ghostty_reloaded else "press Cmd+Shift+, to reload"
+    reload_key = "Cmd+Shift+," if sys.platform == "darwin" else "Ctrl+Shift+,"
+    ghostty_note = "reloaded" if ghostty_reloaded else f"press {reload_key} to reload"
     print(f"Theme: {selected} ({profile['mode']})")
     print(f"  ghostty: {profile['ghostty']} ({ghostty_note})")
     print(f"  tmux:    accent={profile['tmux_accent']}")

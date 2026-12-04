@@ -30,7 +30,9 @@ if status is-interactive
 
   alias agyr 'agy-router ask -i'
 
-  alias matlab '/Applications/MATLAB_R2023b.app/bin/matlab'
+  if test -x /Applications/MATLAB_R2023b.app/bin/matlab
+    alias matlab '/Applications/MATLAB_R2023b.app/bin/matlab'
+  end
 
   abbr -a cl clear
 

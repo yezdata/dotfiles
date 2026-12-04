@@ -30,7 +30,7 @@ return {
                 },
                 lualine_x = {
                     -- "encoding",
-                    { "fileformat", symbols = { unix = "" } },
+                    { "fileformat", symbols = { unix = vim.fn.has("mac") == 1 and "" or "" } },
                     -- { "filetype", icon_only = true, separator = "", padding = { left = 1, right = 0 }},
                 },
             },

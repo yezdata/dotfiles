@@ -20,13 +20,13 @@ foreground = #858585
 
 background-opacity = 0.9
 # background-opacity-cells = true
-background-blur = 20
+background-blur = 40
 
 macos-titlebar-style = transparent
 macos-titlebar-proxy-icon = hidden
 
 
-command = /opt/homebrew/bin/fish
+config-file = ?local.conf
 quit-after-last-window-closed = true
 
 #keybind = cmd+f=write_selection_file:open # ulozi scrollback historii do souboru a pak otevre v TextEdit
