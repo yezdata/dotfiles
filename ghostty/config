@@ -25,6 +25,12 @@ background-blur = 40
 macos-titlebar-style = transparent
 macos-titlebar-proxy-icon = hidden
 
+window-padding-x = 12
+window-padding-y = 0
+window-padding-balance = true
+
+mouse-hide-while-typing = true
+cursor-style-blink = false
 
 config-file = ?local.conf
 quit-after-last-window-closed = true

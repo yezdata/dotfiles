@@ -24,6 +24,14 @@ VSCODE_SETTINGS_FILE = (
 DEFAULT_DARK_GHOSTTY = "Dark Modern"
 DEFAULT_LIGHT_GHOSTTY = "GitHub Light Default"
 
+MACOS_ACCENTS = {
+    "red": (0, "1.000000 0.733333 0.721569 Red"),
+    "yellow": (2, "1.000000 0.937255 0.690196 Yellow"),
+    "green": (3, "0.752941 0.964706 0.678431 Green"),
+    "blue": (4, "0.698039 0.843137 1.000000 Blue"),
+    "graphite": (-1, "0.847059 0.847059 0.862745 Graphite"),
+}
+
 THEMES = {
     "ashen": {
         "mode": "dark",
@@ -227,6 +235,38 @@ def apply_vscode(profile: dict) -> str:
     return f"{key} = {theme_name}"
 
 
+def apply_macos_accent(accent: str) -> str | None:
+    if sys.platform != "darwin":
+        return None
+    mapping = MACOS_ACCENTS.get(accent)
+    if not mapping:
+        return None
+
+    accent_id, highlight = mapping
+    subprocess.run(
+        ["defaults", "write", "-g", "AppleAccentColor", "-int", str(accent_id)],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    subprocess.run(
+        ["defaults", "write", "-g", "AppleHighlightColor", "-string", highlight],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    notify = (
+        'ObjC.import("Foundation");'
+        '$.NSDistributedNotificationCenter.defaultCenter'
+        '.postNotificationNameObject("AppleColorPreferencesChangedNotification", null);'
+    )
+    subprocess.run(
+        ["osascript", "-l", "JavaScript", "-e", notify],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        timeout=3,
+    )
+    return accent
+
+
 def pick_theme(current: str | None) -> str | None:
     if not shutil.which("fzf"):
         print("fzf is required for interactive selection. Pass a theme name as argument.", file=sys.stderr)
@@ -284,6 +324,7 @@ def main() -> int:
     apply_tmux(profile["tmux_accent"])
     apply_nvim(profile["nvim"])
     vscode_status = apply_vscode(profile)
+    macos_accent = apply_macos_accent(profile["tmux_accent"])
 
     state["current"] = selected
     save_state(state)
@@ -295,6 +336,8 @@ def main() -> int:
     print(f"  tmux:    accent={profile['tmux_accent']}")
     print(f"  nvim:    {profile['nvim']}")
     print(f"  vscode:  {vscode_status}")
+    if macos_accent:
+        print(f"  macos:   accent={macos_accent}")
     return 0
 
 

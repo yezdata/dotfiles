@@ -9,6 +9,6 @@
 [delta]
 	navigate = true
 	line-numbers = true
-	side-by-side = 120
+	side-by-side = hunk,120
 [merge]
 	conflictStyle = zdiff3

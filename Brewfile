@@ -42,6 +42,8 @@ brew "typst"
 brew "uv"
 # Port of OpenAI's Whisper model in C/C++
 brew "whisper.cpp"
+# Blazing fast terminal file manager written in Rust, based on async I/O
+brew "yazi"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Command-line tool to find and display TODO-style comments in your codebase
