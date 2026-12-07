@@ -9,8 +9,13 @@
 - **Zero-Noise Policy:** Do not write redundant comments that merely restate what the code does. Self-explanatory code requires no comments.
 - **When to Comment:** Add inline comments ONLY for non-obvious edge cases, complex algorithmic logic, performance workarounds, or unintuitive business constraints (explain the *why*, never the *what*).
 - **Docstrings:** Omit docstrings for simple, self-descriptive functions, methods, and classes. Write concise docstrings only for complex public APIs, non-trivial classes, or functions with intricate signatures/side effects.
+- **README & Documentation Files:** Keep all documentation (e.g., `README.md`, guides, markdown docs) clear, concise, and high-signal—avoid fluff, filler, and overly verbose prose. Never use emojis.
 
 ## Python Environment & Package Management (`uv`)
 Always use `uv` for all Python execution, environment management, and package installation. Never use raw `pip`, `python -m venv`, or `poetry`.
 - **With `pyproject.toml`:** Use `uv run`, `uv add`, and `uv sync`.
 - **Without `pyproject.toml` (ad-hoc/legacy directories):** Still enforce `uv`. Use `uv venv` to initialize environments, `uv pip install <pkg>` to install packages, and `uv run python <script.py>` (or `uv run --with <pkg> <script.py>`) to execute code.
+
+## Workflow & Safety
+- **Git & Destructive Operations:** Never commit, push, or run destructive commands (e.g., `git reset --hard`, `git push --force`, `rm -rf`) unless explicitly requested.
+- **Clarify Before Guessing:** When requirements are ambiguous or a significant decision is needed, ask clarifying questions.

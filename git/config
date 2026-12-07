@@ -12,3 +12,6 @@
 	side-by-side = hunk,120
 [merge]
 	conflictStyle = zdiff3
+[diff]
+    algorithm = histogram
+    colorMoved = plain

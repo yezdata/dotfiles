@@ -16,7 +16,6 @@ theme = dark:Dark Modern, light: GitHub Light Default
 # theme = dark: ashen, light: GitHub Light Default
 
 # cursor-color = #98F5F9
-foreground = #858585
 
 background-opacity = 0.9
 # background-opacity-cells = true
@@ -34,6 +33,8 @@ cursor-style-blink = false
 
 config-file = ?local.conf
 quit-after-last-window-closed = true
+
+clipboard-trim-trailing-spaces = true
 
 #keybind = cmd+f=write_selection_file:open # ulozi scrollback historii do souboru a pak otevre v TextEdit
 #keybind = cmd+f=text:pbpaste | nvim -c 'set buftype=nofile' - \x0d # zkopiruje selection a vlozi do nvimu s flagy neukladat

@@ -62,8 +62,6 @@ cask "claude-code"
 cask "dbeaver-community"
 # Voice and text chat software
 cask "discord"
-# Web browser
-cask "firefox"
 # App to write, plan, collaborate, and get organised
 cask "notion"
 # Replacement for Docker Desktop

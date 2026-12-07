@@ -23,6 +23,7 @@ VSCODE_SETTINGS_FILE = (
 
 DEFAULT_DARK_GHOSTTY = "Dark Modern"
 DEFAULT_LIGHT_GHOSTTY = "GitHub Light Default"
+DARK_GHOSTTY_FOREGROUND = "#858585"
 
 MACOS_ACCENTS = {
     "red": (0, "1.000000 0.733333 0.721569 Red"),
@@ -154,8 +155,12 @@ def apply_ghostty(profile: dict, state: dict) -> bool:
     dark_name = state.get("ghostty_dark", DEFAULT_DARK_GHOSTTY)
     light_name = state.get("ghostty_light", DEFAULT_LIGHT_GHOSTTY)
 
+    lines = [f"theme = dark:{dark_name}, light:{light_name}"]
+    if profile["mode"] == "dark":
+        lines.append(f"foreground = {DARK_GHOSTTY_FOREGROUND}")
+
     STATE_DIR.mkdir(parents=True, exist_ok=True)
-    GHOSTTY_THEME_FILE.write_text(f"theme = dark:{dark_name}, light:{light_name}\n", encoding="utf-8")
+    GHOSTTY_THEME_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     if sys.platform == "darwin":
         script = (
@@ -233,6 +238,20 @@ def apply_vscode(profile: dict) -> str:
 
     VSCODE_SETTINGS_FILE.write_text(updated, encoding="utf-8")
     return f"{key} = {theme_name}"
+
+
+def apply_macos_appearance(mode: str) -> bool:
+    if sys.platform != "darwin":
+        return False
+    dark = "true" if mode == "dark" else "false"
+    script = f'tell application "System Events" to tell appearance preferences to set dark mode to {dark}'
+    res = subprocess.run(
+        ["osascript", "-e", script],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        timeout=3,
+    )
+    return res.returncode == 0
 
 
 def apply_macos_accent(accent: str) -> str | None:
@@ -320,6 +339,7 @@ def main() -> int:
         return 0
 
     profile = THEMES[selected]
+    macos_mode = apply_macos_appearance(profile["mode"])
     ghostty_reloaded = apply_ghostty(profile, state)
     apply_tmux(profile["tmux_accent"])
     apply_nvim(profile["nvim"])
@@ -336,8 +356,13 @@ def main() -> int:
     print(f"  tmux:    accent={profile['tmux_accent']}")
     print(f"  nvim:    {profile['nvim']}")
     print(f"  vscode:  {vscode_status}")
-    if macos_accent:
-        print(f"  macos:   accent={macos_accent}")
+    if macos_mode or macos_accent:
+        macos_parts = []
+        if macos_mode:
+            macos_parts.append(f"mode={profile['mode']}")
+        if macos_accent:
+            macos_parts.append(f"accent={macos_accent}")
+        print(f"  macos:   {', '.join(macos_parts)}")
     return 0
 
 
