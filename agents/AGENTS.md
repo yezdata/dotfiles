@@ -1,7 +1,12 @@
 # Global Coding & Tooling Rules
-- **Keep the already present user's docstrings, comments or TODOs even if they are in violation with the rules below**
+
+## Installed tools
+- **Hugging Face Hub & GitHub:** Use the `hf` and `gh` CLIs for repository, dataset, model, and issue lookups instead of raw web search.
+- **Data Inspection:** Use the `duckdb` CLI (`duckdb -agent -c "..."`) to inspect, filter, or aggregate local `.parquet`, `.csv`, `.json`, and `.duckdb` files instead of writing ad-hoc Python/pandas scripts.
 
 ## Code Documentation, Comments & Naming
+- **Keep the already present user's docstrings, comments or TODOs even if they are in violation with the rules below**
+
 - **Language:** Write all identifiers (variables, functions, classes, modules), code comments, docstrings, type annotations, log/print messages, exception strings, and commit messages strictly in English. Never use Czech anywhere in the codebase, even if the prompt is in Czech.
 - **Naming Conventions:** Keep all identifiers concise, general, and appropriately scoped. Do not encode specific datasets, hardware targets, execution contexts, or temporary implementation details into function or variable names (e.g., use `run_pipeline` instead of `run_pipeline_cuda_emo_dataset`). Let parameters, configuration, and surrounding scope carry the specifics.
 - **Formatting & Alignment:** Never vertically align assignment operators (`=`), dictionary colons (`:`), type annotations, or inline comments across lines using extra spaces. Always use a single space around operators (`VAR = value`, never `VAR    = value`).

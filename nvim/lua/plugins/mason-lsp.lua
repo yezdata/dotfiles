@@ -26,7 +26,7 @@ return {
 
                 -- LTEX override: only text formats and lang setup
                 if server_name == "ltex" or server_name == "ltex_plus" then
-                    config.filetypes = { "tex", "latex", "markdown", "gitcommit", "txt" }
+                    config.filetypes = { "tex", "latex", "gitcommit", "txt" }
                     config.settings = {
                         ltex = {
                             language = "en-US",
