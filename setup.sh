@@ -60,6 +60,18 @@ if [ -d "$DOTFILES_DIR/nvim" ]; then
     echo "  [OK] nvim/"
 fi
 
+if [ -d "$DOTFILES_DIR/karabiner" ] && [ "$(uname -s)" = "Darwin" ]; then
+    echo "Synchronizing karabiner/"
+    dst_karabiner="$TARGET_CONFIG_DIR/karabiner"
+
+    if [ -e "$dst_karabiner" ] || [ -L "$dst_karabiner" ]; then
+        rm -rf "$dst_karabiner"
+    fi
+
+    ln -s "$DOTFILES_DIR/karabiner" "$dst_karabiner"
+    echo "  [OK] karabiner/"
+fi
+
 
 # 3. Shared agent instructions (Gemini, Claude)
 src_agents="$DOTFILES_DIR/agents/AGENTS.md"
