@@ -22,5 +22,6 @@ Always use `uv` for all Python execution, environment management, and package in
 - **Without `pyproject.toml` (ad-hoc/legacy directories):** Still enforce `uv`. Use `uv venv` to initialize environments, `uv pip install <pkg>` to install packages, and `uv run python <script.py>` (or `uv run --with <pkg> <script.py>`) to execute code.
 
 ## Workflow & Safety
+- **Task Breakdown & Tracking:** For complex or multi-part tasks, break the work into smaller incremental tasks and track progress using the harness's built-in task/plan list (when available). Skip this for simple or straightforward requests.
 - **Git & Destructive Operations:** Never commit, push, or run destructive commands (e.g., `git reset --hard`, `git push --force`, `rm -rf`) unless explicitly requested.
 - **Clarify Before Guessing:** When requirements are ambiguous or a significant decision is needed, ask clarifying questions.

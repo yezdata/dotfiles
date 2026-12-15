@@ -17,9 +17,9 @@ theme = dark:Dark Modern, light: GitHub Light Default
 
 # cursor-color = #98F5F9
 
-background-opacity = 0.9
-# background-opacity-cells = true
-background-blur = 40
+background-opacity = 0.8
+background-opacity-cells = true
+background-blur = 20
 
 macos-titlebar-style = transparent
 macos-titlebar-proxy-icon = hidden
