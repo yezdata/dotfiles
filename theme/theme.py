@@ -21,8 +21,8 @@ VSCODE_SETTINGS_FILE = (
     else Path.home() / ".config" / "Code" / "User" / "settings.json"
 )
 
-DEFAULT_DARK_GHOSTTY = "Dark Modern"
-DEFAULT_LIGHT_GHOSTTY = "GitHub Light Default"
+DEFAULT_DARK_THEME = "vscode"
+DEFAULT_LIGHT_THEME = "vscode-light"
 DARK_GHOSTTY_FOREGROUND = "#858585"
 
 MACOS_ACCENTS = {
@@ -136,8 +136,8 @@ def load_state() -> dict:
             pass
     return {
         "current": None,
-        "ghostty_dark": DEFAULT_DARK_GHOSTTY,
-        "ghostty_light": DEFAULT_LIGHT_GHOSTTY,
+        "ghostty_dark": THEMES[DEFAULT_DARK_THEME]["ghostty"],
+        "ghostty_light": THEMES[DEFAULT_LIGHT_THEME]["ghostty"],
     }
 
 
@@ -152,8 +152,8 @@ def apply_ghostty(profile: dict, state: dict) -> bool:
     else:
         state["ghostty_light"] = profile["ghostty"]
 
-    dark_name = state.get("ghostty_dark", DEFAULT_DARK_GHOSTTY)
-    light_name = state.get("ghostty_light", DEFAULT_LIGHT_GHOSTTY)
+    dark_name = state.get("ghostty_dark", THEMES[DEFAULT_DARK_THEME]["ghostty"])
+    light_name = state.get("ghostty_light", THEMES[DEFAULT_LIGHT_THEME]["ghostty"])
 
     lines = [f"theme = dark:{dark_name}, light:{light_name}"]
     if profile["mode"] == "dark":
@@ -321,6 +321,11 @@ def main() -> int:
     parser.add_argument("name", nargs="?", choices=list(THEMES.keys()), help="Theme profile name")
     parser.add_argument("--list", action="store_true", help="List available theme profiles")
     parser.add_argument("--current", action="store_true", help="Show active theme profile")
+    parser.add_argument(
+        "--sync-mode",
+        choices=["dark", "light"],
+        help="Apply the default theme for the given mode without toggling macOS appearance",
+    )
     args = parser.parse_args()
 
     state = load_state()
@@ -334,12 +339,18 @@ def main() -> int:
         print(state.get("current") or "unset")
         return 0
 
-    selected = args.name or pick_theme(state.get("current"))
-    if not selected:
-        return 0
+    if args.sync_mode:
+        current_profile = THEMES.get(state.get("current"))
+        if current_profile and current_profile["mode"] == args.sync_mode:
+            return 0
+        selected = DEFAULT_DARK_THEME if args.sync_mode == "dark" else DEFAULT_LIGHT_THEME
+    else:
+        selected = args.name or pick_theme(state.get("current"))
+        if not selected:
+            return 0
 
     profile = THEMES[selected]
-    macos_mode = apply_macos_appearance(profile["mode"])
+    macos_mode = False if args.sync_mode else apply_macos_appearance(profile["mode"])
     ghostty_reloaded = apply_ghostty(profile, state)
     apply_tmux(profile["tmux_accent"])
     apply_nvim(profile["nvim"])

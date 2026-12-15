@@ -3,15 +3,14 @@ hs.window.animationDuration = 0
 local mouseResize = require("mouse_resize")
 local windowSnap = require("window_snap")
 local windowFocus = require("window_focus")
--- TODO: Polish and fix edge cases in dynamic per-monitor workspaces before re-enabling.
--- local workspaces = require("workspaces")
+local appearanceSync = require("appearance_sync")
 
 -- Keep module references alive at top level so Lua GC does not collect eventtaps/watchers.
 _G.hammerspoonModules = {
   mouseResize = mouseResize.start(),
   windowSnap = windowSnap.start(),
   windowFocus = windowFocus.start(),
-  -- workspaces = workspaces.start(),
+  appearanceSync = appearanceSync.start(),
 }
 
 local function reloadOnChange(files)
