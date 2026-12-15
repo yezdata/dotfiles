@@ -72,8 +72,6 @@ cask "orbstack"
 cask "positron"
 # Control your tools with a few keystrokes
 cask "raycast"
-# PDF reader and note-taking application
-cask "skim"
 # Music streaming service
 cask "spotify"
 # Speech-to-text and AI text processing
