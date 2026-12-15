@@ -62,6 +62,8 @@ cask "claude-code"
 cask "dbeaver-community"
 # Voice and text chat software
 cask "discord"
+# Automation tool for macOS scripted in Lua
+cask "hammerspoon"
 # App to write, plan, collaborate, and get organised
 cask "notion"
 # Replacement for Docker Desktop

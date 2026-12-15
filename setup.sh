@@ -203,3 +203,17 @@ if [ -f "$src_theme" ]; then
     ln -s "$src_theme" "$dst_theme"
     echo "  [OK] bin/theme"
 fi
+
+
+# 8: Hammerspoon (macOS only)
+if [ -d "$DOTFILES_DIR/hammerspoon" ] && [ "$(uname -s)" = "Darwin" ]; then
+    echo "Synchronizing hammerspoon/"
+    dst_hs="$HOME/.hammerspoon"
+
+    if [ -e "$dst_hs" ] || [ -L "$dst_hs" ]; then
+        rm -rf "$dst_hs"
+    fi
+
+    ln -s "$DOTFILES_DIR/hammerspoon" "$dst_hs"
+    echo "  [OK] .hammerspoon/"
+fi
